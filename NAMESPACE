@@ -4,6 +4,7 @@ export(add_decay_fn)
 export(build_design_matrix)
 export(build_lmm_cov)
 export(exclude_post_tte)
+export(logistic_trajectory_mm)
 export(mcse_bias)
 export(mcse_bias_percent)
 export(mcse_coverage)
@@ -30,15 +31,19 @@ export(simulate_subject_MVN)
 export(simulate_subject_MVN_conditional)
 importFrom(MASS,mvrnorm)
 importFrom(Rdpack,reprompt)
-importFrom(matrixcalc,is.positive.definite)
-importFrom(matrixcalc,is.square.matrix)
+importFrom(matrixcalc,
+  is.positive.definite,
+  is.square.matrix
+)
 importFrom(methods,is)
-importFrom(stats,confint)
-importFrom(stats,confint.default)
-importFrom(stats,qnorm)
-importFrom(stats,rbinom)
-importFrom(stats,rexp)
-importFrom(stats,rnorm)
-importFrom(stats,rweibull)
-importFrom(stats,var)
+importFrom(stats,
+  confint,
+  confint.default,
+  qnorm,
+  rbinom,
+  rexp,
+  rnorm,
+  rweibull,
+  var
+)
 importFrom(utils,tail)
