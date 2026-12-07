@@ -14,6 +14,9 @@ simulate_lmm_rct_conditional(
   zmat_c,
   re_cov_mat = 1,
   ws_cov_mat,
+  nonlinear = FALSE,
+  g = NULL,
+  k = NULL,
   re_names = NULL
 )
 }
@@ -37,6 +40,16 @@ This can be obtained from \link[SimRescueMeds]{build_lmm_cov} with \code{partiti
 
 \item{ws_cov_mat}{A within-subject covariance matrix, usually diagonal. This can be
 obtained from \link[SimRescueMeds]{build_lmm_cov} with \code{partition = TRUE}.}
+
+\item{nonlinear}{Logical. When \code{TRUE} uses \link[SimRescueMeds]{logistic_trajectory_mm}
+to produce observations from nonlinear trajectories. In this case \code{betas} should
+contain named elements \code{alpha} and \code{beta}.}
+
+\item{g}{The numeric baseline study end parameter, which helps control where the population
+trajectory when other parameter values are zero. In the current framing, this defines where
+the control group ends the study.}
+
+\item{k}{A numeric shape parameter.}
 
 \item{re_names}{An optional vector for variable names for random effects.}
 }

@@ -10,6 +10,9 @@ simulate_subject_MVN_conditional(
   zmat,
   re_cov_mat,
   ws_cov_mat,
+  nonlinear = FALSE,
+  g = NULL,
+  k = NULL,
   re_names = NULL,
   print_intermediate = FALSE
 )
@@ -26,6 +29,16 @@ This can be obtained from \link[SimRescueMeds]{build_lmm_cov} with \code{partiti
 
 \item{ws_cov_mat}{A within-subject covariance matrix, usually diagonal. This can be
 obtained from \link[SimRescueMeds]{build_lmm_cov} with \code{partition = TRUE}.}
+
+\item{nonlinear}{Logical. When \code{TRUE} uses \link[SimRescueMeds]{logistic_trajectory_mm}
+to produce observations from nonlinear trajectories. In this case \code{betas} should
+contain named elements \code{alpha} and \code{beta}.}
+
+\item{g}{The numeric baseline study end parameter, which helps control where the population
+trajectory when other parameter values are zero. In the current framing, this defines where
+the control group ends the study.}
+
+\item{k}{A numeric shape parameter.}
 
 \item{re_names}{An optional vector for variable names for random effects.}
 
@@ -105,6 +118,22 @@ simulate_subject_MVN_conditional(
   re_cov_mat = cov_ex[["re_cov_mat"]],
   ws_cov_mat = cov_ex[["ws_cov_mat"]],
   re_names = c("b0", "b2"),
+  print_intermediate = TRUE
+)
+
+simulate_subject_MVN_conditional(
+  xmat = x_ex0,
+  zmat = z_ex0,
+  nonlinear = TRUE,
+  betas = c(
+    alpha = 8,
+    beta = -3
+  ),
+  k = 5,
+  g = 3,
+  re_cov_mat = cov_ex[["re_cov_mat"]],
+  ws_cov_mat = cov_ex[["ws_cov_mat"]],
+  re_names = c("a", "b"),
   print_intermediate = TRUE
 )
 

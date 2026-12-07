@@ -79,6 +79,9 @@ simulate_lmm_rct_conditional <- function(
     zmat_c,
     re_cov_mat = 1,
     ws_cov_mat,
+    nonlinear = FALSE,
+    g = NULL,
+    k = NULL,
     re_names = NULL
 ) {
   if (all(dim(xmat_t) != dim(xmat_c))) {
@@ -93,6 +96,9 @@ simulate_lmm_rct_conditional <- function(
       betas = betas,
       re_cov_mat = re_cov_mat,
       ws_cov_mat = ws_cov_mat,
+      nonlinear = nonlinear,
+      g = g,
+      k = k,
       re_names = re_names
     ),
     simplify = FALSE
@@ -106,6 +112,9 @@ simulate_lmm_rct_conditional <- function(
       betas = betas,
       re_cov_mat = re_cov_mat,
       ws_cov_mat = ws_cov_mat,
+      nonlinear = nonlinear,
+      g = g,
+      k = k,
       re_names = re_names
     ),
     simplify = FALSE
