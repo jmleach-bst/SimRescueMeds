@@ -25,4 +25,4 @@ RdMacros: Rdpack
 LazyData: true
 URL: https://github.com/jmleach-bst/SimRescueMeds
 BugReports: https://github.com/jmleach-bst/SimRescueMeds/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
