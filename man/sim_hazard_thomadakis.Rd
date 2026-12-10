@@ -6,9 +6,11 @@
 \usage{
 sim_hazard_thomadakis(
   y,
+  x = NULL,
   time,
   theta1 = 0,
   theta2 = 0,
+  theta3 = NULL,
   dist = "exponential",
   lambda = 1,
   gamma = 1,
@@ -18,12 +20,20 @@ sim_hazard_thomadakis(
 \arguments{
 \item{y}{A vector of longitudinal outcome measurements for a single subject.}
 
+\item{x}{A numeric vector of baseline covariates, i.e., not time varying. This argument is
+not required if rescue therapy is only a function of the longitudinal trajectory. Include
+categorical variables by explicit dummy/reference cell coding.}
+
 \item{time}{A vector of time points corresponding to each longitudinal measurement.}
 
 \item{theta1}{Numeric. An association parameter for \eqn{y_{i, j}}.}
 
 \item{theta2}{Numeric. An association parameter for \eqn{y_{i,j+1}}. If \code{theta2} is
 non-zero, then this implies at least some missingness is not-at-random (MNAR).}
+
+\item{theta3}{A numeric vector of parameters corresponding to the association between \code{x}
+and rescue therapy. This argument is only required if \code{x} is not \code{NULL} and should
+have the same lendth as \code{x}.}
 
 \item{dist}{Character. Either \code{"exponential"} or \code{"weibull"} distributions for the
 survival function.}
@@ -58,7 +68,14 @@ h_i(t) = \lambda\exp\left(y_{i,j}\theta_1 + y_{i,j+1}\theta_2\right), \quad t_{i
 This requires simulating times-to-rescue therapy within each interval between measurements until either
 one of those intervals produces rescue therapy or the study ends. If \eqn{\theta_2 \ne 0}, then there is
 MNAR missingness. If \eqn{\theta_1 = \theta_2 = 0}, then MCAR. If \eqn{\theta_1 \ne 0} and \eqn{\theta_2 = 0},
-then MAR.
+then MAR. If additional covariates are used to model rescue therapy then we update the equation as follows:
+
+\deqn{
+h_i(t) = \lambda\exp\left(y_{i,j}\theta_1 + y_{i,j+1}\theta_2 + x_i^\top\theta_3\right), \quad t_{i,j} \le t < t_{i,j+1}.
+}
+
+where \eqn{x_i^\top} is a vector of covariate values with any categorical variables as coded as dummy variables
+and \eqn{\theta_3} is a vector of parameters.
 }
 \examples{
 set.seed(65378)
@@ -90,6 +107,15 @@ sim_hazard_thomadakis(
   time = c(0, 3, 6, 9, 12)/12,
   dist = "weibull",
   gamma = 2
+  )
+
+sim_hazard_thomadakis(
+  y = rnorm(n = 5),
+  x = c(1, 0),
+  theta1 = 0.15,
+  theta2 = 0.25,
+  theta3 = c(-0.35, 0.2),
+  time = c(0, 3, 6, 9, 12)/12
   )
 
 }

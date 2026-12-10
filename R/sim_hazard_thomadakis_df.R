@@ -80,6 +80,16 @@
 #'   dist = "weibull"
 #' )
 #'
+#' sim_hazard_thomadakis_df(
+#'   data = head(df, 15),
+#'   x_vars = "x",
+#'   theta1 = 0,
+#'   theta2 = 1/3,
+#'   theta3 = -1/2,
+#'   lambda = 0.05,
+#'   print_intermediate = TRUE,
+#'   dist = "weibull"
+#' )
 #'
 #' @details
 #' This function simulates time-to-rescue medication based on the approach of Thomadakis (2019).
@@ -97,7 +107,14 @@
 #' This requires simulating times-to-rescue therapy within each interval between measurements until either
 #' one of those intervals produces rescue therapy or the study ends. If \eqn{\theta_2 \ne 0}, then there is
 #' MNAR missingness. If \eqn{\theta_1 = \theta_2 = 0}, then MCAR. If \eqn{\theta_1 \ne 0} and \eqn{\theta_2 = 0},
-#' then MAR.
+#' then MAR. If additional covariates are used to model rescue therapy then we update the equation as follows:
+#'
+#' \deqn{
+#' h_i(t) = \lambda\exp\left(y_{i,j}\theta_1 + y_{i,j+1}\theta_2 + x_i^\top\theta_3\right), \quad t_{i,j} \le t < t_{i,j+1}.
+#' }
+#'
+#' where \eqn{x_i^\top} is a vector of covariate values with any categorical variables as coded as dummy variables
+#' and \eqn{\theta_3} is a vector of parameters.
 #'
 #' @references
 #' \insertRef{Thomadakis2019}{SimRescueMeds}
@@ -107,9 +124,11 @@ sim_hazard_thomadakis_df <- function(
     data,
     id_var = "id",
     y_var = "y",
+    x_vars = NULL,
     time_var = "time",
     theta1 = 0,
     theta2 = 0,
+    theta3 = NULL,
     dist = "exponential",
     lambda = 1,
     gamma = 1,
@@ -123,11 +142,18 @@ sim_hazard_thomadakis_df <- function(
   for (j in seq_len(n)) {
     id_j <- unique_ids[j]
     data_j <- data[data[[id_var]] == id_j,]
+    if (is.null(x_vars)) {
+      x_j <- NULL
+    } else {
+      x_j <- as.numeric(data_j[1, x_vars])
+    }
     tte_j <- sim_hazard_thomadakis(
       y = data_j[[y_var]],
+      x = x_j,
       time = data_j[[time_var]],
       theta1 = theta1,
       theta2 = theta2,
+      theta3 = theta3,
       dist = dist,
       lambda = lambda,
       gamma = gamma

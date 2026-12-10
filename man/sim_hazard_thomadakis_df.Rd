@@ -8,9 +8,11 @@ sim_hazard_thomadakis_df(
   data,
   id_var = "id",
   y_var = "y",
+  x_vars = NULL,
   time_var = "time",
   theta1 = 0,
   theta2 = 0,
+  theta3 = NULL,
   dist = "exponential",
   lambda = 1,
   gamma = 1,
@@ -33,6 +35,10 @@ sim_hazard_thomadakis_df(
 
 \item{theta2}{Numeric. An association parameter for \eqn{y_{i,j+1}}. If \code{theta2} is
 non-zero, then this implies at least some missingness is not-at-random (MNAR).}
+
+\item{theta3}{A numeric vector of parameters corresponding to the association between \code{x}
+and rescue therapy. This argument is only required if \code{x} is not \code{NULL} and should
+have the same lendth as \code{x}.}
 
 \item{dist}{Character. Either \code{"exponential"} or \code{"weibull"} distributions for the
 survival function.}
@@ -72,7 +78,14 @@ h_i(t) = \lambda\exp\left(y_{i,j}\theta_1 + y_{i,j+1}\theta_2\right), \quad t_{i
 This requires simulating times-to-rescue therapy within each interval between measurements until either
 one of those intervals produces rescue therapy or the study ends. If \eqn{\theta_2 \ne 0}, then there is
 MNAR missingness. If \eqn{\theta_1 = \theta_2 = 0}, then MCAR. If \eqn{\theta_1 \ne 0} and \eqn{\theta_2 = 0},
-then MAR.
+then MAR. If additional covariates are used to model rescue therapy then we update the equation as follows:
+
+\deqn{
+h_i(t) = \lambda\exp\left(y_{i,j}\theta_1 + y_{i,j+1}\theta_2 + x_i^\top\theta_3\right), \quad t_{i,j} \le t < t_{i,j+1}.
+}
+
+where \eqn{x_i^\top} is a vector of covariate values with any categorical variables as coded as dummy variables
+and \eqn{\theta_3} is a vector of parameters.
 }
 \examples{
 set.seed(3002242)
@@ -136,6 +149,16 @@ sim_hazard_thomadakis_df(
   dist = "weibull"
 )
 
+sim_hazard_thomadakis_df(
+  data = head(df, 15),
+  x_vars = "x",
+  theta1 = 0,
+  theta2 = 1/3,
+  theta3 = -1/2,
+  lambda = 0.05,
+  print_intermediate = TRUE,
+  dist = "weibull"
+)
 
 }
 \references{
